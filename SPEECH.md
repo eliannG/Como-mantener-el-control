@@ -26,7 +26,7 @@ Arriba ves la slide, abajo el botón SIGUIENTE, el reto activo y la votación en
 
 **8 · Personalizá tu Elián (2:45).** Suena *Carefree* sola mientras estés en esta slide. El sistema sortea al primer estilista: le vibra el celu y sube con la bolsa. *(SIGUIENTE = sortea al segundo.)* Te visten mientras hacés de maniquí profesional: "Como ven, el sistema de personalización es intuitivo".
 
-**9 a 12 · El caos (3:30 a 6:30).** Al pasar, la canción hace fade out y arranca la primera votación. Después siguen solas: votan 20 segundos y el que gana dura 25. Vos seguís con el pitch: testimonios ("No me acuerdo de haber firmado nada", lo leés con miedo), roadmap ("EaaS para suegras... ah, no, eso ya existe"), conclusión ("la clave para mantener el control es delegarlo") y la ronda de inversión ("aceptamos dólares, cripto o aplausos. Sobre todo aplausos." → aplauso).
+**9 a 12 · El caos (3:30 a 6:30).** Al pasar, la canción hace fade out y arranca la primera votación. Después siguen solas: votan 15 segundos y el que gana dura 15. Vos seguís con el pitch: testimonios ("No me acuerdo de haber firmado nada", lo leés con miedo), roadmap ("EaaS para suegras... ah, no, eso ya existe"), conclusión ("la clave para mantener el control es delegarlo") y la ronda de inversión ("aceptamos dólares, cripto o aplausos. Sobre todo aplausos." → aplauso).
 Si una slide se te queda corta, quedate en ella: las votaciones siguen. "🗳️ Votación ya" en tu celu fuerza una nueva.
 
 **13 · Ranking (6:30).** El controlador o la controladora del día es... *(si hay empate, lo dice la pantalla)*. Gracias. Ya pueden soltar el control.
