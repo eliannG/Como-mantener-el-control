@@ -101,6 +101,11 @@ body.wobble #stage .slide.on{animation:wob 1.2s ease-in-out infinite}
 .dove{position:absolute;font-size:9vh;animation:fly 5s linear forwards}
 @keyframes fly{from{transform:translateX(-15vw)}to{transform:translateX(120vw)}}
 .poop{position:absolute;width:5vh;height:4vh;background:#6b3e14;border-radius:50% 45% 55% 50%;box-shadow:1.6vh .8vh 0 -.6vh #5a3210,-1.8vh 1.2vh 0 -.8vh #7a4a1c,.4vh -1.6vh 0 -1.1vh #5a3210;z-index:41;opacity:.92}
+#notis{position:fixed;top:2vh;right:1.5vw;width:32vw;z-index:56;display:flex;flex-direction:column;gap:1vh;pointer-events:none}
+.nt{background:#fff;border-radius:1.6vh;padding:1.3vh 1.2vw;box-shadow:0 1vh 3vh rgba(0,0,0,.3);display:flex;gap:1vw;align-items:flex-start;font-family:Roboto,"Segoe UI",Arial;animation:ntin .35s cubic-bezier(.3,1.4,.5,1)}
+@keyframes ntin{from{transform:translateX(40vw)}}
+.nt .ic{width:4.4vh;height:4.4vh;border-radius:50%;background:#25d366;color:#fff;display:flex;align-items:center;justify-content:center;font-size:2.6vh;flex:none}
+.nt .h{font-size:1.6vh;color:#667}.nt .h b{color:#111;font-size:2vh}.nt .m{font-size:2.3vh;color:#222;margin-top:.3vh}
 #wmk{position:fixed;right:4vw;bottom:33vh;z-index:55;display:none;color:rgba(70,70,70,.8);text-shadow:0 0 .3vh rgba(255,255,255,.9);font-family:"Segoe UI",Arial;pointer-events:none}
 #wmk b{display:block;font-size:5vh;font-weight:400}#wmk span{font-size:3vh}
 .spark{position:absolute;font-size:4vh;animation:tw 1.5s ease-in-out infinite alternate}
@@ -255,6 +260,7 @@ body.presenter #pres{display:flex}body.presenter #stage,body.presenter #hud,body
 <audio id="song" src="audio/carefree.mp3" loop preload="auto"></audio>
 <div id="fx"></div>
 <div id="subs"></div>
+<div id="notis"></div>
 <div id="wmk"><b>Activar Windows</b><span>Ve a Configuración para activar Windows.</span></div>
 <div id="ovl"></div>
 <div id="toast"></div>
@@ -301,9 +307,12 @@ const OPTS={
  mirada:['Mirá fijo a alguien del público','reto','Sin parpadear'],
  abrazo:['Abrazá a alguien de la primera fila','reto','Y seguí presentando abrazado'],
  baile:['Bailá entre frase y frase','reto','Un pasito por punto'],
+ pasarela:['Pose de pasarela en cada slide','reto','Como modelo de Victoria\'s Secret'],
+ perdon:['Arrodillate y pedime perdón, forro','reto','Con sentimiento'],
  palomas:['Palomas que cagan la slide','mod'],
  win:['Pagá el Windows, rata','mod'],
- subs:['Subtítulos "en vivo"','mod']
+ subs:['Subtítulos "en vivo"','mod'],
+ notis:['Mostrar notificaciones del celu','mod']
 };
 const SUBS=['Soy un boludo, no sé qué hago acá arriba','Qué pelotudo, me olvidé lo que seguía','La puta madre, me están mirando todos','Soy un fracasado con PowerPoint','Soy el boludo más grande de la sala','Esto no lo ensayé, soy un forro'];
 
@@ -410,6 +419,7 @@ const MOD={
  palomas(){doves()},
  win(){SND.err();$('#wmk').style.display='block'},
  subs(){subs(A)},
+ notis(){notis()},
  auto(){swapWords(A);SND.ding()},
  melt(){tmp('melt',7500);SND.trombone()},
  terremoto(){tmp('shake',6000);SND.alarm();ovl('<h3>⚠ TERREMOTO ⚠</h3>','alarm',6000)},
@@ -427,7 +437,9 @@ function doves(){for(let i=0;i<7;i++){setTimeout(()=>{const d=document.createEle
   setTimeout(()=>d.remove(),5200)},i*450)}toast('🕊️ AVEspía pasó por la presentación','#6b3e14')}
 function adBreak(){let n=10;SND.ding();const draw=()=>ovl(`<div class="adtag">Podés saltar el anuncio en ${n}</div><div class="adbox"><h3>¿CANSADO DE DECIDIR?</h3><p>Probá <b>EaaS Premium</b>: que otros vivan tu vida por solo $9,99 al mes.<br>Condiciones: ninguna. Garantía: tampoco.</p><p style="font-size:2.2vh;margin-top:3vh">🎤 Elián: leelo en voz alta, con voz de locutor.</p></div>`,'ad');draw();
  clearInterval(timers.ad);timers.ad=setInterval(()=>{n--;if(n<=0){clearInterval(timers.ad);$('#ovl').className=''}else draw()},1000)}
-function clearMods(){$('#wmk').style.display='none';document.querySelectorAll('.poop').forEach(e=>e.remove());['comic','pink','flip','mirrorx','upper','bw','melt','wobble','shake'].forEach(c=>document.body.classList.remove(c));$('#ovl').className='';$('#subs').style.display='none';clearInterval(timers.ad);clearInterval(timers.subI);
+const NOTIS=['che me mandaron un video de que estás haciendo el pelotudo','qué mierda estás haciendo flaco?','en serio estás en un escenario con un traje de cartón??','contestame','sos un boludo','mi vieja lo está viendo en vivo','la concha de tu madre elián','ah y sacate eso que parecés un forro','después hablamos','😐'];
+function notis(){const box=$('#notis');box.innerHTML='';clearInterval(timers.nt);let i=0;const add=()=>{if(i>=NOTIS.length){clearInterval(timers.nt);return}const d=document.createElement('div');d.className='nt';d.innerHTML=`<div class="ic">✆</div><div><div class="h"><b>amor ❤️</b> · WhatsApp · ahora</div><div class="m">${NOTIS[i++]}</div></div>`;box.prepend(d);while(box.children.length>5)box.lastChild.remove();tone(1175,.09,'sine',.18);tone(1568,.14,'sine',.15,.1)};add();timers.nt=setInterval(add,1400);clearTimeout(timers.ntc);timers.ntc=setTimeout(()=>{clearInterval(timers.nt);box.innerHTML=''},A+3000)}
+function clearMods(){$('#notis').innerHTML='';clearInterval(timers.nt);$('#wmk').style.display='none';document.querySelectorAll('.poop').forEach(e=>e.remove());['comic','pink','flip','mirrorx','upper','bw','melt','wobble','shake'].forEach(c=>document.body.classList.remove(c));$('#ovl').className='';$('#subs').style.display='none';clearInterval(timers.ad);clearInterval(timers.subI);
  document.querySelectorAll('.w').forEach(w=>{if(w.dataset.orig)w.textContent=w.dataset.orig})}
 function popFx(){const e=document.createElement('div');e.className='pop';e.textContent=['🎉','👏','✨','🔥','🤖'][Math.random()*5|0];e.style.left=(10+Math.random()*75)+'vw';e.style.top=(20+Math.random()*60)+'vh';$('#fx').appendChild(e);setTimeout(()=>e.remove(),1000)}
 let toastT;function toast(t,col){const e=$('#toast');e.textContent=t;e.style.background=col||'#ff3b3b';e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),3500)}
