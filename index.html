@@ -100,7 +100,9 @@ body.wobble #stage .slide.on{animation:wob 1.2s ease-in-out infinite}
 #subs{position:fixed;left:50%;bottom:9vh;transform:translateX(-50%);background:rgba(0,0,0,.82);color:#fff;font-size:3.4vh;padding:1vh 2vw;border-radius:.6vh;z-index:45;display:none;font-family:Arial}
 .dove{position:absolute;font-size:9vh;animation:fly 5s linear forwards}
 @keyframes fly{from{transform:translateX(-15vw)}to{transform:translateX(120vw)}}
-.poop{position:absolute;width:3vh;height:3vh;background:#fff;border-radius:50% 50% 45% 55%;box-shadow:inset -.4vh -.4vh 0 #ddd,0 0 0 .3vh #e9e9e9;z-index:41}
+.poop{position:absolute;width:5vh;height:4vh;background:#6b3e14;border-radius:50% 45% 55% 50%;box-shadow:1.6vh .8vh 0 -.6vh #5a3210,-1.8vh 1.2vh 0 -.8vh #7a4a1c,.4vh -1.6vh 0 -1.1vh #5a3210;z-index:41;opacity:.92}
+#wmk{position:fixed;right:4vw;bottom:33vh;z-index:55;display:none;color:rgba(70,70,70,.8);text-shadow:0 0 .3vh rgba(255,255,255,.9);font-family:"Segoe UI",Arial;pointer-events:none}
+#wmk b{display:block;font-size:5vh;font-weight:400}#wmk span{font-size:3vh}
 .spark{position:absolute;font-size:4vh;animation:tw 1.5s ease-in-out infinite alternate}
 @keyframes tw{to{transform:scale(1.6) rotate(40deg);opacity:.3}}
 #help{position:fixed;left:1vw;top:1vh;background:rgba(0,0,0,.85);color:#fff;font-size:1.6vh;padding:1.5vh;border-radius:1vh;z-index:99;display:none;line-height:1.6;font-family:monospace}
@@ -253,6 +255,7 @@ body.presenter #pres{display:flex}body.presenter #stage,body.presenter #hud,body
 <audio id="song" src="audio/carefree.mp3" loop preload="auto"></audio>
 <div id="fx"></div>
 <div id="subs"></div>
+<div id="wmk"><b>Activar Windows</b><span>Ve a Configuración para activar Windows.</span></div>
 <div id="ovl"></div>
 <div id="toast"></div>
 <div id="help">←/→ o espacio: slides · V votación ya · B fantasmas (on/off)<br>M mute · H ayuda</div>
@@ -291,33 +294,16 @@ const OPTS={
  brazo:['Seguí con un brazo levantado','reto','Hasta que termine el reto'],
  flex:['10 flexiones sin dejar de hablar','reto','Y contando en voz alta'],
  prenda:['Sacate una prenda 👀','reto','La que elija el público (con decoro)'],
- sentadilla:['Presentá en sentadilla','reto','Abajo. Más abajo.'],
  unpie:['Presentá en un pie','reto','Si apoyás, arrancás de nuevo'],
- cordobes:['Seguí con acento cordobés','reto','Con toda la tonada'],
- relator:['Relatá como partido de fútbol','reto','¡GOOOL de la diapositiva!'],
  susurro:['Seguí susurrando','reto','Como si fuera un secreto'],
- opera:['Cantá como ópera','reto','La próxima frase, cantada'],
- ojos:['Presentá con los ojos cerrados','reto','Confiá en la memoria'],
  robot:['Hablá y movete como robot','reto','BIP. BUP.'],
  llanto:['Seguí llorando desconsolado','reto','De telenovela'],
  mirada:['Mirá fijo a alguien del público','reto','Sin parpadear'],
  abrazo:['Abrazá a alguien de la primera fila','reto','Y seguí presentando abrazado'],
- eh:['Descarga cada vez que digas "eh"','reto','⚡ Electrocutate con cada muletilla'],
  baile:['Bailá entre frase y frase','reto','Un pasito por punto'],
- comic:['Todo en Comic Sans','mod'],
- rosa:['Modo rosa chicle','mod'],
- flip:['Pantalla dada vuelta','mod'],
- espejo:['Modo espejo','mod'],
- palomas:['Inspección sorpresa de AVEspía','mod'],
- win:['Windows Update en el peor momento','mod'],
- subs:['Subtítulos "en vivo"','mod'],
- auto:['Autocorrector rebelde','mod'],
- melt:['La slide se derrite','mod'],
- terremoto:['Terremoto','mod'],
- ad:['Publicidad no saltable','mod'],
- zoom:['Zoom emocionado','mod'],
- grito:['TODO EN MAYÚSCULAS','mod'],
- bn:['Drama en blanco y negro','mod']
+ palomas:['Palomas que cagan la slide','mod'],
+ win:['Pagá el Windows, rata','mod'],
+ subs:['Subtítulos "en vivo"','mod']
 };
 const SUBS=['[Elián transpira]','[nadie le cree]','[se escucha un grillo]','[Elián finge que esto estaba planeado]','[música de tensión]','[Elián recuerda que tiene deudas]','[el público duda]','[risas nerviosas]','[Elián piensa en renunciar]','[inaudible]','[una paloma lo observa]'];
 
@@ -422,7 +408,7 @@ const MOD={
  flip(){tmp('flip',12000);SND.err()},
  espejo(){tmp('mirrorx',A);SND.err()},
  palomas(){doves()},
- win(){SND.err();ovl('<div class="spin"></div><h3>Actualizando Elián 37%</h3><p>No apague el presentador.<br>Esto puede tardar toda la charla.</p>','win',9000)},
+ win(){SND.err();$('#wmk').style.display='block'},
  subs(){subs(A)},
  auto(){swapWords(A);SND.ding()},
  melt(){tmp('melt',7500);SND.trombone()},
@@ -437,11 +423,11 @@ function swapWords(ms){document.querySelectorAll('.w').forEach(w=>{if(!w.dataset
 function subs(ms){const e=$('#subs');e.style.display='block';const f=()=>{e.textContent=SUBS[Math.random()*SUBS.length|0]};f();clearInterval(timers.subI);timers.subI=setInterval(f,3500);clearTimeout(timers.sub);timers.sub=setTimeout(()=>{clearInterval(timers.subI);e.style.display='none'},ms)}
 function doves(){for(let i=0;i<7;i++){setTimeout(()=>{const d=document.createElement('div');d.className='dove';d.textContent='🕊️';d.style.top=(5+Math.random()*40)+'vh';d.style.left='0';$('#fx').appendChild(d);SND.pop();
   setTimeout(()=>{const r=d.getBoundingClientRect();const p=document.createElement('div');p.className='poop';p.style.left=(r.left+r.width/2)+'px';p.style.top=r.bottom+'px';$('#fx').appendChild(p);
-   p.animate([{transform:'translateY(0)'},{transform:`translateY(${30+Math.random()*30}vh)`}],{duration:600,fill:'forwards',easing:'ease-in'});setTimeout(()=>p.remove(),A)},1200+Math.random()*1800);
-  setTimeout(()=>d.remove(),5200)},i*450)}toast('🕊️ AVEspía está inspeccionando la presentación','#0b1a33')}
+   p.className='poop keep';p.animate([{transform:'translateY(0) scale(.4)'},{transform:`translateY(${30+Math.random()*30}vh) scale(1) rotate(${Math.random()*360|0}deg)`}],{duration:600,fill:'forwards',easing:'ease-in'})},1200+Math.random()*1800);
+  setTimeout(()=>d.remove(),5200)},i*450)}toast('🕊️ AVEspía pasó por la presentación','#6b3e14')}
 function adBreak(){let n=10;SND.ding();const draw=()=>ovl(`<div class="adtag">Podés saltar el anuncio en ${n}</div><div class="adbox"><h3>¿CANSADO DE DECIDIR?</h3><p>Probá <b>EaaS Premium</b>: que otros vivan tu vida por solo $9,99 al mes.<br>Condiciones: ninguna. Garantía: tampoco.</p><p style="font-size:2.2vh;margin-top:3vh">🎤 Elián: leelo en voz alta, con voz de locutor.</p></div>`,'ad');draw();
  clearInterval(timers.ad);timers.ad=setInterval(()=>{n--;if(n<=0){clearInterval(timers.ad);$('#ovl').className=''}else draw()},1000)}
-function clearMods(){['comic','pink','flip','mirrorx','upper','bw','melt','wobble','shake'].forEach(c=>document.body.classList.remove(c));$('#ovl').className='';$('#subs').style.display='none';clearInterval(timers.ad);clearInterval(timers.subI);
+function clearMods(){$('#wmk').style.display='none';document.querySelectorAll('.poop').forEach(e=>e.remove());['comic','pink','flip','mirrorx','upper','bw','melt','wobble','shake'].forEach(c=>document.body.classList.remove(c));$('#ovl').className='';$('#subs').style.display='none';clearInterval(timers.ad);clearInterval(timers.subI);
  document.querySelectorAll('.w').forEach(w=>{if(w.dataset.orig)w.textContent=w.dataset.orig})}
 function popFx(){const e=document.createElement('div');e.className='pop';e.textContent=['🎉','👏','✨','🔥','🤖'][Math.random()*5|0];e.style.left=(10+Math.random()*75)+'vw';e.style.top=(20+Math.random()*60)+'vh';$('#fx').appendChild(e);setTimeout(()=>e.remove(),1000)}
 let toastT;function toast(t,col){const e=$('#toast');e.textContent=t;e.style.background=col||'#ff3b3b';e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),3500)}
@@ -484,7 +470,7 @@ function go(i){i=Math.max(0,Math.min(slides.length-1,i));const prev=ph;show(i,0)
  publish()}
 function qr(){const q=$('#qrc');if(!q.innerHTML&&window.qrcode){const g=qrcode(0,'M');g.addData(PHONE_URL);g.make();q.innerHTML=g.createSvgTag({cellSize:8,margin:2,scalable:true})}$('#qurl').textContent=PHONE_URL.replace(/^https?:\/\//,'')}
 function updLobby(){const ps=active15();$('#lobbyN').textContent=ps.length;$('#nOp').textContent=ps.length;$('#lobbyNames').textContent=ps.slice(-30).map(p=>p.name).join(' · ')}
-function tool(a){if(a==='vote'&&ph==='live'){if(round)closeRound();clearActive();clearMods();startRound()}
+function tool(a){if(a==='vote'&&ph==='live'){if(round)closeRound();clearActive();startRound()}
  else if(a==='ghosts'){bots=!bots;toast(bots?'👻 Fantasmas ON':'👻 Fantasmas OFF','#555');updLobby();publish()}
  else if(a==='reskin'&&cur===iSkin){const i=frag>=1?1:0;skin[i]=null;pickStylist(i)}}
 
