@@ -250,6 +250,7 @@ body.presenter #pres{display:flex}body.presenter #stage,body.presenter #hud,body
   <div id="vote"><h5><span>🗳️ VOTEN DESDE EL CELU</span><span id="vLeft"></span></h5><div id="vOpts"></div></div>
   <div id="stats"><span id="nOp">0</span> operadores</div>
 </div>
+<audio id="song" src="audio/carefree.mp3" loop preload="auto"></audio>
 <div id="fx"></div>
 <div id="subs"></div>
 <div id="ovl"></div>
@@ -466,12 +467,17 @@ function show(i,f){slides[cur].classList.remove('on');cur=i;frag=f||0;slides[cur
 function nav(d){const fr=slides[cur].querySelectorAll('.frag');
  if(d>0&&frag<fr.length){frag++;show(cur,frag);if(cur===iSkin&&frag===1&&!skin[1])pickStylist(1);publish();return}
  go(cur+d)}
+// ---------- música de la skin (Carefree): suena mientras dura la slide, fade out al salir ----------
+const SONG_VOL=.8,FADE_MS=2000;let fadeIv;
+function songIn(){const a=$('#song');if(MODE!=='screen'||mute)return;clearInterval(fadeIv);if(a.paused){a.currentTime=0;a.volume=SONG_VOL;a.play().catch(()=>{})}else a.volume=SONG_VOL}
+function songOut(){const a=$('#song');if(a.paused)return;clearInterval(fadeIv);const v0=a.volume,t0=Date.now();fadeIv=setInterval(()=>{const k=Math.min(1,(Date.now()-t0)/FADE_MS);a.volume=v0*(1-k);if(k>=1){clearInterval(fadeIv);a.pause()}},50)}
 function go(i){i=Math.max(0,Math.min(slides.length-1,i));const prev=ph;show(i,0);ph=phaseFor(cur);
+ if(cur===iSkin)songIn();else songOut();
  document.body.classList.toggle('live',ph==='live');
  if(cur===iQR)qr();
  const v=$('#vid');if(cur===iVid&&MODE==='screen'){v.currentTime=0;v.play().catch(()=>{})}else v.pause();
  if(cur===iSkin){if(!skin[0])pickStylist(0);else{$('#sk1').textContent=P[skin[0]]?P[skin[0]].name:'...'}}
- if(ph==='live'&&prev!=='live'&&!round&&!active)nextVoteAt=Date.now()+2500;
+ if(ph==='live'&&prev!=='live'&&!round&&!active)nextVoteAt=Date.now()+(prev==='skin'?FADE_MS+300:2500); // la votación arranca cuando terminó el fade de la canción
  if(ph!=='live'){round=null;clearActive();clearMods();drawVote()}
  if(ph==='rank'){drawRank();SND.drum();let n=0;const iv=setInterval(()=>{popFx();popFx();if(++n>30)clearInterval(iv)},120)}
  publish()}
