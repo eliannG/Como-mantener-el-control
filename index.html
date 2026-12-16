@@ -305,7 +305,7 @@ const OPTS={
  win:['Pagá el Windows, rata','mod'],
  subs:['Subtítulos "en vivo"','mod']
 };
-const SUBS=['Soy un boludo, no sé qué hago acá arriba','Qué pelotudo, me olvidé lo que seguía','La puta madre, me están mirando todos','Este traje lo compré en Temu, la concha de la lora','Ni yo me banco esta charla, loco','Estudié años para terminar así, la re puta madre','Soy un fracasado con PowerPoint','Qué vergüenza, soy un payaso','Me quiero ir a mi casa, la puta que me parió','Mamá, perdón por todo','Soy el boludo más grande de la sala','Esto no lo ensayé, soy un forro'];
+const SUBS=['Soy un boludo, no sé qué hago acá arriba','Qué pelotudo, me olvidé lo que seguía','La puta madre, me están mirando todos','Soy un fracasado con PowerPoint','Soy el boludo más grande de la sala','Esto no lo ensayé, soy un forro'];
 
 const $=s=>document.querySelector(s);
 const slides=[...document.querySelectorAll('.slide')];
@@ -518,10 +518,12 @@ if(MODE==='presenter'){
  $('#pNext').onclick=()=>send({t:'nav',d:1});$('#pPrev').onclick=()=>send({t:'nav',d:-1});
  document.querySelectorAll('#ptools button').forEach(b=>b.onclick=()=>send({t:'tool',a:b.dataset.a}));
  let lastAct='',lastSt=0;setInterval(()=>{const ok=Date.now()-lastSt<4000;$('#pScr').style.background=ok?'#0f5132':'#5a1020';$('#pScr').textContent=ok?'✅ Pantalla del proyector conectada':(clients.some(c=>c.connected)?'⚠ No veo la pantalla del proyector. Abrila en la compu (y dejala abierta): elianng.github.io/Como-mantener-el-control/':'⚠ Sin conexión a internet / servidor. Probá con datos móviles.')},1000);
+ let lastRes=null;
  connect(st=>{if(typeof st.seq!=='number')return;lastSt=Date.now();
+  if(st.res&&st.res.r!==lastRes){if(lastRes!==null){try{navigator.vibrate&&navigator.vibrate([500,150,500,150,800])}catch(e){}}lastRes=st.res.r}
   $('#pSl').textContent=`Slide ${st.s+1}/${st.n}`;$('#pOp').textContent=st.nOp+' op.';
   if(st.act){$('#pActK').textContent=st.act.ty==='reto'?'🏆 RETO ACTIVO':'🏆 MODIFICACIÓN';$('#pActL').textContent=st.act.left+' s';$('#pAct').textContent=st.act.txt;
-   if(st.act.txt!==lastAct){lastAct=st.act.txt;try{navigator.vibrate&&navigator.vibrate([300,100,300])}catch(e){}}}
+   }
   else{$('#pActK').textContent='RETO ACTIVO';$('#pActL').textContent='';$('#pAct').textContent=st.ph==='live'?'Ninguno (por ahora)':'—';lastAct=''}
   if(st.vote){const tot=st.vote.t.reduce((a,b)=>a+b,0)||1;$('#pVL').textContent='cierra en '+st.vote.left+' s';
    $('#pVote').innerHTML=st.vote.o.map((o,i)=>`<div class="vo"><i style="width:${st.vote.t[i]/tot*100}%"></i><span><span class="t">${o[2]==='reto'?'RETO':'MOD'}</span>${o[1]}</span><em>${st.vote.t[i]}</em></div>`).join('')}
