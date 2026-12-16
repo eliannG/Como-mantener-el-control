@@ -260,6 +260,7 @@ body.presenter #pres{display:flex}body.presenter #stage,body.presenter #hud,body
 <div id="pres">
   <iframe id="pv"></iframe>
   <div id="pbar"><span id="pSl">—</span><span id="pNet">○</span><span id="pOp">0 op.</span></div>
+  <div id="pScr" style="margin:0 3vw 2vw;padding:2.5vw 3vw;border-radius:2vw;background:#5a1020;font-size:3.6vw;font-weight:700">⚠ No veo la pantalla del proyector. Abrila en la compu: elianng.github.io/Como-mantener-el-control/</div>
   <div id="pnav"><button id="pPrev">◀</button><button id="pNext">SIGUIENTE ▶</button></div>
   <div class="pc"><h6><span id="pActK">RETO ACTIVO</span><span id="pActL"></span></h6><div id="pAct">—</div></div>
   <div class="pc" id="pVoteC"><h6><span>VOTACIÓN EN VIVO</span><span id="pVL"></span></h6><div id="pVote"><span class="muted">Arranca cuando pases la slide de la skin.</span></div></div>
@@ -280,7 +281,7 @@ const KEY='eaas2000';                // clave del modo presentador: ...?presente
 const VOTE_S=20;                     // segundos que dura cada votación
 const ACT_S=25;                      // segundos que dura el reto/modificación ganador (después arranca otra votación)
 const T_IN='eaas-sq/'+ROOM+'/in',T_OUT='eaas-sq/'+ROOM+'/out';
-const BROKERS=['wss://broker.hivemq.com:8884/mqtt','wss://broker.emqx.io:8084/mqtt'];
+const BROKERS=['wss://broker.hivemq.com:8884/mqtt','wss://broker.emqx.io:8084/mqtt','wss://test.mosquitto.org:8081/mqtt'];
 const QS=new URLSearchParams(location.search);
 const MODE=QS.has('mirror')?'mirror':QS.get('presenter')===KEY?'presenter':'screen';
 document.body.classList.add(MODE);
@@ -323,7 +324,7 @@ const SUBS=['[Elián transpira]','[nadie le cree]','[se escucha un grillo]','[El
 const $=s=>document.querySelector(s);
 const slides=[...document.querySelectorAll('.slide')];
 const iQR=slides.indexOf($('#sQR')),iSkin=slides.indexOf($('#sSkin')),iVid=slides.indexOf($('#sVideo')),iRank=slides.indexOf($('#sRank'));
-let cur=0,frag=0,ph='wait',seq=0,mute=false,bots=false;
+let cur=0,frag=0,ph='wait',seq=Date.now(),mute=false,bots=false;
 const P={};            // id -> {id,name,score,streak,gain,gainR,seen,bot}
 let skin=[null,null];  // ids
 let round=null,active=null,nextVoteAt=0,rid=0,lastRes=null;
@@ -530,8 +531,8 @@ if(MODE==='presenter'){
  const send=o=>{o.key=KEY;o.mid=Math.random().toString(36).slice(2);pub(T_IN,o);try{navigator.vibrate&&navigator.vibrate(20)}catch(e){}};
  $('#pNext').onclick=()=>send({t:'nav',d:1});$('#pPrev').onclick=()=>send({t:'nav',d:-1});
  document.querySelectorAll('#ptools button').forEach(b=>b.onclick=()=>send({t:'tool',a:b.dataset.a}));
- let lastAct='';
- connect(st=>{if(typeof st.seq!=='number')return;
+ let lastAct='',lastSt=0;setInterval(()=>{const ok=Date.now()-lastSt<4000;$('#pScr').style.background=ok?'#0f5132':'#5a1020';$('#pScr').textContent=ok?'✅ Pantalla del proyector conectada':(clients.some(c=>c.connected)?'⚠ No veo la pantalla del proyector. Abrila en la compu (y dejala abierta): elianng.github.io/Como-mantener-el-control/':'⚠ Sin conexión a internet / servidor. Probá con datos móviles.')},1000);
+ connect(st=>{if(typeof st.seq!=='number')return;lastSt=Date.now();
   $('#pSl').textContent=`Slide ${st.s+1}/${st.n}`;$('#pOp').textContent=st.nOp+' op.';
   if(st.act){$('#pActK').textContent=st.act.ty==='reto'?'🏆 RETO ACTIVO':'🏆 MODIFICACIÓN';$('#pActL').textContent=st.act.left+' s';$('#pAct').textContent=st.act.txt;
    if(st.act.txt!==lastAct){lastAct=st.act.txt;try{navigator.vibrate&&navigator.vibrate([300,100,300])}catch(e){}}}
