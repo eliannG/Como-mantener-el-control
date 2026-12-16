@@ -270,6 +270,7 @@ body.presenter #pres{display:flex}body.presenter #stage,body.presenter #hud,body
   <iframe id="pv"></iframe>
   <div id="pbar"><span id="pSl">—</span><span id="pNet">○</span><span id="pOp">0 op.</span></div>
   <div id="pScr" style="margin:0 3vw 2vw;padding:2.5vw 3vw;border-radius:2vw;background:#5a1020;font-size:3.6vw;font-weight:700">⚠ No veo la pantalla del proyector. Abrila en la compu: elianng.github.io/Como-mantener-el-control/</div>
+  <div id="pNx" style="margin:0 3vw 2vw;padding:2.5vw 3vw;border-radius:2vw;background:#0f1f3d;font-size:4vw;font-weight:700;color:#cfe0ff">Siguiente: —</div>
   <div id="pnav"><button id="pPrev">◀</button><button id="pNext">SIGUIENTE ▶</button></div>
   <div class="pc"><h6><span id="pActK">RETO ACTIVO</span><span id="pActL"></span></h6><div id="pAct">—</div></div>
   <div class="pc" id="pVoteC"><h6><span>VOTACIÓN EN VIVO</span><span id="pVL"></span></h6><div id="pVote"><span class="muted">Arranca cuando pases la slide de la skin.</span></div></div>
@@ -530,8 +531,12 @@ if(MODE==='presenter'){
  $('#pNext').onclick=()=>send({t:'nav',d:1});$('#pPrev').onclick=()=>send({t:'nav',d:-1});
  document.querySelectorAll('#ptools button').forEach(b=>b.onclick=()=>send({t:'tool',a:b.dataset.a}));
  let lastAct='',lastSt=0;setInterval(()=>{const ok=Date.now()-lastSt<4000;$('#pScr').style.background=ok?'#0f5132':'#5a1020';$('#pScr').textContent=ok?'✅ Pantalla del proyector conectada':(clients.some(c=>c.connected)?'⚠ No veo la pantalla del proyector. Abrila en la compu (y dejala abierta): elianng.github.io/Como-mantener-el-control/':'⚠ Sin conexión a internet / servidor. Probá con datos móviles.')},1000);
- let lastRes=null;
+ let lastRes=null,lastS=-1;
+ const NAMES=['Portada','El problema (35.000)','La solución (EaaS)','El producto (NeuroTraje AVEspía 2000)','🎬 ESPACIO PUBLICITARIO (video)','Planes','📱 QR (les cedés el control)','🎨 Personalizá tu Elián (sorteo + Carefree)','Testimonios (arrancan las votaciones)','Roadmap','Conclusión','Ronda de inversión','🏆 Ranking'];
  connect(st=>{if(typeof st.seq!=='number')return;lastSt=Date.now();
+  if(st.s!==lastS){lastS=st.s;if(st.s===iVid-1||st.s===iQR-1){try{navigator.vibrate&&navigator.vibrate([700,200,700])}catch(e){}}}
+  {const nfr=slides[st.s]?slides[st.s].querySelectorAll('.frag').length:0;const warn=st.s===iVid-1||st.s===iQR-1;const nxt=st.f<nfr?(st.s===iSkin?'🎲 Sortear estilista #2':'Mostrar lo que falta de esta slide'):(NAMES[st.s+1]||'— (última slide)');
+   $('#pNx').innerHTML=(warn?'⚠️ ':'')+'Siguiente: <b style="color:'+(warn?'#ffd21f':'#fff')+'">'+nxt+'</b>';$('#pNx').style.background=warn?'#5a4500':'#0f1f3d'}
   const rr=st.res?st.res.r:0;if(lastRes===null)lastRes=rr;else if(rr!==lastRes){lastRes=rr;try{navigator.vibrate&&navigator.vibrate([500,150,500,150,800])}catch(e){}}
   $('#pSl').textContent=`Slide ${st.s+1}/${st.n}`;$('#pOp').textContent=st.nOp+' op.';
   if(st.act){$('#pActK').textContent=st.act.ty==='reto'?'🏆 RETO ACTIVO':'🏆 MODIFICACIÓN';$('#pActL').textContent=st.act.left+' s';$('#pAct').textContent=st.act.txt;
