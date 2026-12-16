@@ -520,7 +520,7 @@ if(MODE==='presenter'){
  let lastAct='',lastSt=0;setInterval(()=>{const ok=Date.now()-lastSt<4000;$('#pScr').style.background=ok?'#0f5132':'#5a1020';$('#pScr').textContent=ok?'✅ Pantalla del proyector conectada':(clients.some(c=>c.connected)?'⚠ No veo la pantalla del proyector. Abrila en la compu (y dejala abierta): elianng.github.io/Como-mantener-el-control/':'⚠ Sin conexión a internet / servidor. Probá con datos móviles.')},1000);
  let lastRes=null;
  connect(st=>{if(typeof st.seq!=='number')return;lastSt=Date.now();
-  if(st.res&&st.res.r!==lastRes){if(lastRes!==null){try{navigator.vibrate&&navigator.vibrate([500,150,500,150,800])}catch(e){}}lastRes=st.res.r}
+  const rr=st.res?st.res.r:0;if(lastRes===null)lastRes=rr;else if(rr!==lastRes){lastRes=rr;try{navigator.vibrate&&navigator.vibrate([500,150,500,150,800])}catch(e){}}
   $('#pSl').textContent=`Slide ${st.s+1}/${st.n}`;$('#pOp').textContent=st.nOp+' op.';
   if(st.act){$('#pActK').textContent=st.act.ty==='reto'?'🏆 RETO ACTIVO':'🏆 MODIFICACIÓN';$('#pActL').textContent=st.act.left+' s';$('#pAct').textContent=st.act.txt;
    }
