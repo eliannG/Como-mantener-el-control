@@ -15,7 +15,7 @@ Arriba ves la slide, abajo el botón SIGUIENTE, el reto activo y la votación en
 
 **3 · La solución (0:45).** ¿Y si las decisiones las tomara otro? Es por eso que presento Elián as a Service: el primer humano gestionado democráticamente.
 
-**4 · El producto (1:00).** *(Te sacás el guardapolvo y revelás el traje.)* El NeuroTraje AVEspía 2000. Doce electrodos calibrados para doler lo justo. Cero milisegundos de latencia. Cien por ciento de libertad delegada. *(Señalar el asterisco, carraspear.)*
+**4 · El producto (1:00).** *(Te sacás el guardapolvo y revelás el traje.)* El NeuroTraje AVEspía 2000. Doce electrodos de grado militar. Cero milisegundos de latencia. Cien por ciento de libertad delegada. *(Señalar el asterisco, carraspear.)*
 ¿Quieren probarla? *(Pausa larga.)* ...la aplicación.
 
 **5 · Espacio publicitario (1:30).** "Pero antes, unas palabras de nuestros sponsors." *(Corre el video.)*
