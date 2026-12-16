@@ -305,7 +305,7 @@ const OPTS={
  win:['Pagá el Windows, rata','mod'],
  subs:['Subtítulos "en vivo"','mod']
 };
-const SUBS=['[Elián transpira]','[nadie le cree]','[se escucha un grillo]','[Elián finge que esto estaba planeado]','[música de tensión]','[Elián recuerda que tiene deudas]','[el público duda]','[risas nerviosas]','[Elián piensa en renunciar]','[inaudible]','[una paloma lo observa]'];
+const SUBS=['Soy un boludo, no sé qué hago acá arriba','Qué pelotudo, me olvidé lo que seguía','La puta madre, me están mirando todos','Este traje lo compré en Temu, la concha de la lora','Ni yo me banco esta charla, loco','Estudié años para terminar así, la re puta madre','Soy un fracasado con PowerPoint','Qué vergüenza, soy un payaso','Me quiero ir a mi casa, la puta que me parió','Mamá, perdón por todo','Soy el boludo más grande de la sala','Esto no lo ensayé, soy un forro'];
 
 const $=s=>document.querySelector(s);
 const slides=[...document.querySelectorAll('.slide')];
@@ -420,7 +420,7 @@ const MOD={
 };
 function sparkles(ms){for(let i=0;i<22;i++){const s=document.createElement('div');s.className='spark';s.textContent=['✨','💖','🦄','🌈'][i%4];s.style.left=Math.random()*95+'vw';s.style.top=Math.random()*90+'vh';s.style.animationDelay=Math.random()+'s';$('#fx').appendChild(s);setTimeout(()=>s.remove(),ms)}}
 function swapWords(ms){document.querySelectorAll('.w').forEach(w=>{if(!w.dataset.orig)w.dataset.orig=w.textContent;w.textContent=w.dataset.alt});clearTimeout(timers.sw);timers.sw=setTimeout(()=>document.querySelectorAll('.w').forEach(w=>{w.textContent=w.dataset.orig}),ms)}
-function subs(ms){const e=$('#subs');e.style.display='block';const f=()=>{e.textContent=SUBS[Math.random()*SUBS.length|0]};f();clearInterval(timers.subI);timers.subI=setInterval(f,3500);clearTimeout(timers.sub);timers.sub=setTimeout(()=>{clearInterval(timers.subI);e.style.display='none'},ms)}
+function subs(ms){const e=$('#subs');e.style.display='block';const f=()=>{e.innerHTML='<span style="color:#ffd21f;font-weight:700">ELIÁN:</span> '+SUBS[Math.random()*SUBS.length|0]};f();clearInterval(timers.subI);timers.subI=setInterval(f,3500);clearTimeout(timers.sub);timers.sub=setTimeout(()=>{clearInterval(timers.subI);e.style.display='none'},ms)}
 function doves(){for(let i=0;i<7;i++){setTimeout(()=>{const d=document.createElement('div');d.className='dove';d.textContent='🕊️';d.style.top=(5+Math.random()*40)+'vh';d.style.left='0';$('#fx').appendChild(d);SND.pop();
   setTimeout(()=>{const r=d.getBoundingClientRect();const p=document.createElement('div');p.className='poop';p.style.left=(r.left+r.width/2)+'px';p.style.top=r.bottom+'px';$('#fx').appendChild(p);
    p.className='poop keep';p.animate([{transform:'translateY(0) scale(.4)'},{transform:`translateY(${30+Math.random()*30}vh) scale(1) rotate(${Math.random()*360|0}deg)`}],{duration:600,fill:'forwards',easing:'ease-in'})},1200+Math.random()*1800);
